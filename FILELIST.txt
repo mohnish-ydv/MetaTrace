@@ -1,5 +1,6 @@
 .github/workflows/android.yml
 .gitignore
+BUILD_FIX.md
 FILELIST.txt
 LICENSE
 MILESTONE_STATUS.md

@@ -10,6 +10,7 @@ import com.drew.metadata.Metadata
 import com.drew.metadata.exif.GpsDirectory
 import com.drew.metadata.xmp.XmpDirectory
 import java.io.BufferedInputStream
+import java.io.IOException
 import java.security.MessageDigest
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -121,11 +122,14 @@ class MetadataScanner(private val context: Context) {
 
         val sha = MessageDigest.getInstance("SHA-256")
         val md5 = MessageDigest.getInstance("MD5")
-        resolver.openInputStream(uri)?.use { stream ->
+        val hashStream = resolver.openInputStream(uri)
+            ?: throw IOException("Unable to reopen the selected document for fingerprinting.")
+        hashStream.use { stream ->
             val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
             while (true) {
                 val read = stream.read(buffer)
-                if (read <= 0) break
+                if (read < 0) break
+                if (read == 0) continue
                 sha.update(buffer, 0, read)
                 md5.update(buffer, 0, read)
             }

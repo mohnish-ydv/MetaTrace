@@ -449,7 +449,7 @@ private fun FileHero(report: ScanReport, preview: androidx.compose.ui.graphics.I
                         report.file.width?.let { w -> report.file.height?.let { h -> "${w}×${h}" } },
                         humanBytes(report.file.sizeBytes)
                     ).joinToString("  ·  "),
-                    terminalLabel(TextDim)
+                    style = terminalLabel(TextDim)
                 )
                 Spacer(Modifier.height(7.dp))
                 Text("SHA256  ${report.file.sha256.take(18)}…", style = terminalLabel(Cyan))
@@ -699,7 +699,7 @@ private fun RawScreen(report: ScanReport?) {
         item {
             Text("${filtered.size} MATCHES", style = terminalLabel(Cyan))
         }
-        items(filtered, key = { "${it.group}:${it.directory}:${it.name}:${it.value.hashCode()}" }) { tag ->
+        items(filtered, key = { "${it.group}|${it.directory}|${it.name}|${it.value}" }) { tag ->
             TagRow(tag)
         }
         if (report.parserErrors.isNotEmpty()) {

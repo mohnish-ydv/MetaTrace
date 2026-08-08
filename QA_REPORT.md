@@ -4,6 +4,7 @@
 - XML resource / manifest parse: PASS
 - GitHub Actions YAML parse: PASS
 - Termux bootstrap shell syntax (`bash -n`): PASS
+- `gradlew` syntax + executable-bit audit: PASS
 - Pure Kotlin metadata core compile smoke: PASS
 - Format signature smoke checks (JPEG / WebP): PASS
 - Privacy-risk core smoke checks (GPS / XMP creator): PASS
@@ -23,3 +24,12 @@ The repository includes two reproducible build paths:
 - M2 Deep Metadata Engine: implemented.
 - M3 GPS Intelligence: implemented.
 - M4+ features are intentionally not represented as completed.
+
+
+## Build-fix audit
+- Supplied CI log root cause reviewed: PASS
+- API 36 compatible AndroidX pins applied: PASS
+- Hidden Compose positional-argument compile defect fixed: PASS
+- Node 24 GitHub Action generations applied: PASS
+- GitHub Actions Android SDK license/install flow hardening: PASS
+- Scan race / stale-result guard added: PASS
