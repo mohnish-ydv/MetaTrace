@@ -33,3 +33,12 @@ The repository includes two reproducible build paths:
 - Node 24 GitHub Action generations applied: PASS
 - GitHub Actions Android SDK license/install flow hardening: PASS
 - Scan race / stale-result guard added: PASS
+
+
+## v0.3.2 CI compile-fix audit
+- Supplied GitHub Actions run `logs_84785528411.zip` reviewed.
+- Exact compiler failure identified: `MetadataScanner.kt:110` assigned `Long?` to `Long`.
+- File-descriptor size fallback now collapses nullable success/failure explicitly with `getOrNull() ?: -1L`.
+- Source audit found no other `getOrDefault(non-null)` use on a nullable `runCatching` result.
+- CI now has an explicit `compileDebugKotlin` gate before tests and APK assembly.
+- Version bumped to `0.3.2-M3-CICompileFix`.

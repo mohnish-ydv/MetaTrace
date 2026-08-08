@@ -107,7 +107,7 @@ class MetadataScanner(private val context: Context) {
             }
         }
         if (size < 0) {
-            size = runCatching { resolver.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrDefault(-1L)
+            size = runCatching { resolver.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrNull() ?: -1L
         }
 
         val mime = resolver.getType(uri) ?: "application/octet-stream"

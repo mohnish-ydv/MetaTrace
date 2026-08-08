@@ -22,4 +22,4 @@ The Android manifest intentionally contains **no INTERNET permission**, **no loc
 ### Important forensic limitation
 Metadata is evidence *about the file*, not proof of authenticity by itself. Missing metadata cannot be magically reconstructed when a platform/editor has removed it, and software/editing tags should be treated as indicators, not automatic proof that an image is fake.
 
-Version: `0.3.1-M3-BuildFix`
+Version: `0.3.2-M3-CICompileFix`

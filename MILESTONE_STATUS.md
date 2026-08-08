@@ -25,3 +25,7 @@
 
 ## Explicitly not claimed yet
 M4+ work such as embedded preview extraction, sanitization, batch comparison, evidence exports and final release hardening remains future cumulative work.
+
+
+## v0.3.2 build repair
+The second supplied CI run reached Kotlin source compilation and exposed one nullability error in the file-size fallback. That source-level compiler error is fixed without changing M1-M3 feature scope.

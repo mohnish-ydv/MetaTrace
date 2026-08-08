@@ -12,8 +12,8 @@ android {
         applicationId = "com.mohnish.metatrace"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.3.1-M3-BuildFix"
+        versionCode = 5
+        versionName = "0.3.2-M3-CICompileFix"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
